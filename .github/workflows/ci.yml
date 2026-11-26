@@ -1,0 +1,24 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install -r requirements.txt ruff
+      - run: ruff check backend experiments --select E9,F63,F7,F82   # syntax errors / undefined names
+      - name: Unit + integration tests (skip model-download test)
+        working-directory: backend
+        run: pytest -q -m "not slow"
+      - name: Regenerate synthetic data deterministically
+        run: python experiments/generate_synthetic.py && git diff --exit-code --stat data/ || echo "::warning::synthetic data differs"
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - run: npm ci && npm run build
+        working-directory: frontend

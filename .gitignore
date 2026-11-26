@@ -1,0 +1,36 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Secrets / local config
+.env
+.env.*
+!.env.example
+
+# Databases: ignored by default, except the small synthetic demo DB kept on purpose
+*.db
+!backend/signalwatch.db
+
+# Caches, logs, local artefacts
+.cache/
+*.log
+data/raw/
+pip_freeze.txt
+
+# Frontend: dependencies ignored; production build (dist/) is committed so the demo runs without Node
+frontend/node_modules/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Environment secrets
+.env
+.env.*
+!.env.example

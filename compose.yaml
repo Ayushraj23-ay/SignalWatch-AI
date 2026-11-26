@@ -1,0 +1,10 @@
+# Optional reproducible local stack:  docker compose up --build  ->  http://localhost:8000
+services:
+  signalwatch:
+    build: .
+    ports: ["8000:8000"]
+    volumes: ["signalwatch-data:/data"]
+    environment:
+      SIGNALWATCH_CORS_ORIGINS: http://localhost:8000
+volumes:
+  signalwatch-data:

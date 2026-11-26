@@ -1,0 +1,754 @@
+{
+  "generated_at": "2026-11-26T15:10:43.894802+00:00",
+  "dataset": {
+    "file": "data/sample_synthetic.csv",
+    "synthetic": true,
+    "messages": 6808,
+    "days": 150,
+    "splits": {
+      "history": [
+        0,
+        60
+      ],
+      "validation": [
+        60,
+        105
+      ],
+      "test": [
+        105,
+        150
+      ]
+    },
+    "incidents": [
+      {
+        "incident_id": "INC-01",
+        "label": "payment_debited_no_order",
+        "type": "new",
+        "onset_day": 25,
+        "end_day": 28
+      },
+      {
+        "incident_id": "INC-02",
+        "label": "app_crash_after_update",
+        "type": "new",
+        "onset_day": 45,
+        "end_day": 48
+      },
+      {
+        "incident_id": "INC-03",
+        "label": "otp_not_received",
+        "type": "new",
+        "onset_day": 68,
+        "end_day": 72
+      },
+      {
+        "incident_id": "INC-04",
+        "label": "delivery_delay",
+        "type": "surge",
+        "onset_day": 78,
+        "end_day": 82
+      },
+      {
+        "incident_id": "INC-05",
+        "label": "coupon_code_failure",
+        "type": "new",
+        "onset_day": 88,
+        "end_day": 91
+      },
+      {
+        "incident_id": "INC-06",
+        "label": "double_charge",
+        "type": "new",
+        "onset_day": 97,
+        "end_day": 100
+      },
+      {
+        "incident_id": "INC-07",
+        "label": "cart_items_disappearing",
+        "type": "new",
+        "onset_day": 112,
+        "end_day": 116
+      },
+      {
+        "incident_id": "INC-08",
+        "label": "refund_request",
+        "type": "surge",
+        "onset_day": 121,
+        "end_day": 125
+      },
+      {
+        "incident_id": "INC-09",
+        "label": "tracking_page_error",
+        "type": "new",
+        "onset_day": 131,
+        "end_day": 134
+      },
+      {
+        "incident_id": "INC-10",
+        "label": "wrong_item_delivered",
+        "type": "new",
+        "onset_day": 140,
+        "end_day": 144
+      }
+    ],
+    "quality_report": {
+      "accepted": 6808,
+      "rejected": 0,
+      "reasons": {}
+    }
+  },
+  "environment": {
+    "python": "3.14.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "seed": 42,
+    "git_revision": null
+  },
+  "similarity": [
+    {
+      "model": "tfidf-svd128",
+      "roc_auc": 0.34,
+      "roc_auc_hard_negatives_only": 0.173,
+      "mean_sim_paraphrase": 0.321,
+      "mean_sim_non_paraphrase": 0.472,
+      "most_similar_non_paraphrases": [
+        {
+          "a": "cannot track my order",
+          "b": "cannot cancel my order",
+          "sim": 0.949
+        },
+        {
+          "a": "received the wrong product",
+          "b": "received the product damaged",
+          "sim": 0.853
+        },
+        {
+          "a": "app is very slow",
+          "b": "delivery is very slow",
+          "sim": 0.847
+        }
+      ]
+    },
+    {
+      "model": "sentence-transformers/all-MiniLM-L6-v2@st6.3.0",
+      "roc_auc": 0.585,
+      "roc_auc_hard_negatives_only": 0.447,
+      "mean_sim_paraphrase": 0.598,
+      "mean_sim_non_paraphrase": 0.506,
+      "most_similar_non_paraphrases": [
+        {
+          "a": "coupon code is not working",
+          "b": "coupon code worked perfectly",
+          "sim": 0.926
+        },
+        {
+          "a": "my parcel is late by a week",
+          "b": "my parcel arrived a week early",
+          "sim": 0.838
+        },
+        {
+          "a": "charged twice for one order",
+          "b": "charged once but order missing",
+          "sim": 0.811
+        }
+      ]
+    }
+  ],
+  "runtime": {
+    "embedding_minilm": {
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2@st6.3.0",
+      "n_texts": 6808,
+      "n_encoded": 0,
+      "n_cache_hits": 6808,
+      "seconds": 0.036,
+      "seconds_including_model_load": 0.04
+    },
+    "tfidf_fit_transform_s": 0.51,
+    "keyword_grouping_s": 0.04,
+    "minilm_replay_s": 1.09,
+    "minilm_hdbscan_discovery_replay_s": 0.95,
+    "tfidf_replay_s": 0.42,
+    "total_s": 32.4
+  },
+  "clustering": {
+    "validation": {
+      "TF-IDF + agglomerative(0.6)": {
+        "pairwise_precision": 0.9708,
+        "pairwise_recall": 0.1254,
+        "pairwise_f1": 0.2221,
+        "ari": 0.2039,
+        "nmi": 0.6949,
+        "noise_fraction": 0.0299,
+        "n_clusters": 76,
+        "seconds": 0.44
+      },
+      "MiniLM + agglomerative(0.6)": {
+        "pairwise_precision": 0.8626,
+        "pairwise_recall": 0.3422,
+        "pairwise_f1": 0.49,
+        "ari": 0.4594,
+        "nmi": 0.6871,
+        "noise_fraction": 0.021,
+        "n_clusters": 41,
+        "seconds": 0.7
+      },
+      "MiniLM + HDBSCAN(mcs=25)": {
+        "pairwise_precision": 0.6381,
+        "pairwise_recall": 0.2039,
+        "pairwise_f1": 0.3091,
+        "ari": 0.274,
+        "nmi": 0.6092,
+        "noise_fraction": 0.1987,
+        "n_clusters": 35,
+        "seconds": 0.24
+      }
+    },
+    "test": {
+      "TF-IDF + agglomerative(0.6)": {
+        "pairwise_precision": 0.9824,
+        "pairwise_recall": 0.126,
+        "pairwise_f1": 0.2233,
+        "ari": 0.2057,
+        "nmi": 0.6935,
+        "noise_fraction": 0.0608,
+        "n_clusters": 73,
+        "seconds": 0.23
+      },
+      "MiniLM + agglomerative(0.6)": {
+        "pairwise_precision": 0.8323,
+        "pairwise_recall": 0.2986,
+        "pairwise_f1": 0.4395,
+        "ari": 0.4091,
+        "nmi": 0.6542,
+        "noise_fraction": 0.0217,
+        "n_clusters": 42,
+        "seconds": 0.62
+      },
+      "MiniLM + HDBSCAN(mcs=25)": {
+        "pairwise_precision": 0.6375,
+        "pairwise_recall": 0.2533,
+        "pairwise_f1": 0.3626,
+        "ari": 0.3251,
+        "nmi": 0.6103,
+        "noise_fraction": 0.1766,
+        "n_clusters": 26,
+        "seconds": 0.26
+      }
+    }
+  },
+  "detection": [
+    {
+      "method": "Keyword + fixed threshold",
+      "note": "Baseline",
+      "chosen_params": {
+        "name": "fixed_threshold",
+        "threshold": 20
+      },
+      "validation": {
+        "n_alerts": 1,
+        "true_alerts": 1,
+        "false_alerts": 0,
+        "precision": 1.0,
+        "incident_recall": 0.25,
+        "f1": 0.4,
+        "false_alerts_per_day": 0.0,
+        "median_delay_days": 4.0,
+        "delays_days": {
+          "INC-04": 4
+        },
+        "detected": [
+          "INC-04"
+        ],
+        "missed": [
+          "INC-03",
+          "INC-05",
+          "INC-06"
+        ]
+      },
+      "test": {
+        "n_alerts": 1,
+        "true_alerts": 1,
+        "false_alerts": 0,
+        "precision": 1.0,
+        "incident_recall": 0.25,
+        "f1": 0.4,
+        "false_alerts_per_day": 0.0,
+        "median_delay_days": 3.0,
+        "delays_days": {
+          "INC-08": 3
+        },
+        "detected": [
+          "INC-08"
+        ],
+        "missed": [
+          "INC-07",
+          "INC-09",
+          "INC-10"
+        ]
+      },
+      "tuning_s": 0.05,
+      "n_groups": 15
+    },
+    {
+      "method": "Keyword + robust MAD",
+      "note": "Ablation: detector without semantics",
+      "chosen_params": {
+        "name": "robust_mad",
+        "k": 3,
+        "min_count": 3,
+        "persistence": 2,
+        "window": 14,
+        "min_history": 7
+      },
+      "validation": {
+        "n_alerts": 3,
+        "true_alerts": 3,
+        "false_alerts": 0,
+        "precision": 1.0,
+        "incident_recall": 0.75,
+        "f1": 0.857,
+        "false_alerts_per_day": 0.0,
+        "median_delay_days": 3.0,
+        "delays_days": {
+          "INC-03": 3,
+          "INC-05": 3,
+          "INC-06": 3
+        },
+        "detected": [
+          "INC-03",
+          "INC-05",
+          "INC-06"
+        ],
+        "missed": [
+          "INC-04"
+        ]
+      },
+      "test": {
+        "n_alerts": 2,
+        "true_alerts": 2,
+        "false_alerts": 0,
+        "precision": 1.0,
+        "incident_recall": 0.5,
+        "f1": 0.667,
+        "false_alerts_per_day": 0.0,
+        "median_delay_days": 3.0,
+        "delays_days": {
+          "INC-08": 3,
+          "INC-09": 3
+        },
+        "detected": [
+          "INC-08",
+          "INC-09"
+        ],
+        "missed": [
+          "INC-07",
+          "INC-10"
+        ]
+      },
+      "tuning_s": 1.17,
+      "n_groups": 15
+    },
+    {
+      "method": "TF-IDF clusters + robust MAD",
+      "note": "Ablation: lexical vs semantic",
+      "chosen_params": {
+        "name": "robust_mad",
+        "k": 3,
+        "min_count": 3,
+        "persistence": 1,
+        "window": 14,
+        "min_history": 7
+      },
+      "validation": {
+        "n_alerts": 10,
+        "true_alerts": 5,
+        "false_alerts": 5,
+        "precision": 0.5,
+        "incident_recall": 0.75,
+        "f1": 0.6,
+        "false_alerts_per_day": 0.111,
+        "median_delay_days": 0.0,
+        "delays_days": {
+          "INC-03": 0,
+          "INC-04": 0,
+          "INC-06": 2
+        },
+        "detected": [
+          "INC-03",
+          "INC-04",
+          "INC-06"
+        ],
+        "missed": [
+          "INC-05"
+        ]
+      },
+      "test": {
+        "n_alerts": 16,
+        "true_alerts": 5,
+        "false_alerts": 11,
+        "precision": 0.312,
+        "incident_recall": 0.5,
+        "f1": 0.385,
+        "false_alerts_per_day": 0.244,
+        "median_delay_days": 3.0,
+        "delays_days": {
+          "INC-07": 4,
+          "INC-08": 2
+        },
+        "detected": [
+          "INC-07",
+          "INC-08"
+        ],
+        "missed": [
+          "INC-09",
+          "INC-10"
+        ]
+      },
+      "tuning_s": 5.98,
+      "n_groups": 81
+    },
+    {
+      "method": "Embeddings + fixed threshold",
+      "note": "Semantic effect",
+      "chosen_params": {
+        "name": "fixed_threshold",
+        "threshold": 8
+      },
+      "validation": {
+        "n_alerts": 8,
+        "true_alerts": 3,
+        "false_alerts": 5,
+        "precision": 0.375,
+        "incident_recall": 0.75,
+        "f1": 0.5,
+        "false_alerts_per_day": 0.111,
+        "median_delay_days": 3.0,
+        "delays_days": {
+          "INC-03": 3,
+          "INC-04": 4,
+          "INC-05": 3
+        },
+        "detected": [
+          "INC-03",
+          "INC-04",
+          "INC-05"
+        ],
+        "missed": [
+          "INC-06"
+        ]
+      },
+      "test": {
+        "n_alerts": 8,
+        "true_alerts": 3,
+        "false_alerts": 5,
+        "precision": 0.375,
+        "incident_recall": 0.75,
+        "f1": 0.5,
+        "false_alerts_per_day": 0.111,
+        "median_delay_days": 3.0,
+        "delays_days": {
+          "INC-07": 4,
+          "INC-08": 2,
+          "INC-09": 3
+        },
+        "detected": [
+          "INC-07",
+          "INC-08",
+          "INC-09"
+        ],
+        "missed": [
+          "INC-10"
+        ]
+      },
+      "tuning_s": 0.06,
+      "n_groups": 51
+    },
+    {
+      "method": "Embeddings + mean/std",
+      "note": "Detector comparison",
+      "chosen_params": {
+        "name": "mean_std",
+        "k": 5,
+        "min_count": 3,
+        "window": 14,
+        "min_history": 7
+      },
+      "validation": {
+        "n_alerts": 2,
+        "true_alerts": 2,
+        "false_alerts": 0,
+        "precision": 1.0,
+        "incident_recall": 0.5,
+        "f1": 0.667,
+        "false_alerts_per_day": 0.0,
+        "median_delay_days": 2.0,
+        "delays_days": {
+          "INC-05": 2,
+          "INC-06": 2
+        },
+        "detected": [
+          "INC-05",
+          "INC-06"
+        ],
+        "missed": [
+          "INC-03",
+          "INC-04"
+        ]
+      },
+      "test": {
+        "n_alerts": 0,
+        "true_alerts": 0,
+        "false_alerts": 0,
+        "precision": 0.0,
+        "incident_recall": 0.0,
+        "f1": 0.0,
+        "false_alerts_per_day": 0.0,
+        "median_delay_days": null,
+        "delays_days": {},
+        "detected": [],
+        "missed": [
+          "INC-07",
+          "INC-08",
+          "INC-09",
+          "INC-10"
+        ]
+      },
+      "tuning_s": 0.9,
+      "n_groups": 51
+    },
+    {
+      "method": "Embeddings + robust MAD",
+      "note": "Candidate method",
+      "chosen_params": {
+        "name": "robust_mad",
+        "k": 5,
+        "min_count": 3,
+        "persistence": 1,
+        "window": 14,
+        "min_history": 7
+      },
+      "validation": {
+        "n_alerts": 4,
+        "true_alerts": 4,
+        "false_alerts": 0,
+        "precision": 1.0,
+        "incident_recall": 1.0,
+        "f1": 1.0,
+        "false_alerts_per_day": 0.0,
+        "median_delay_days": 2.0,
+        "delays_days": {
+          "INC-03": 2,
+          "INC-04": 2,
+          "INC-05": 2,
+          "INC-06": 2
+        },
+        "detected": [
+          "INC-03",
+          "INC-04",
+          "INC-05",
+          "INC-06"
+        ],
+        "missed": []
+      },
+      "test": {
+        "n_alerts": 4,
+        "true_alerts": 3,
+        "false_alerts": 1,
+        "precision": 0.75,
+        "incident_recall": 0.75,
+        "f1": 0.75,
+        "false_alerts_per_day": 0.022,
+        "median_delay_days": 2.0,
+        "delays_days": {
+          "INC-07": 2,
+          "INC-08": 3,
+          "INC-09": 2
+        },
+        "detected": [
+          "INC-07",
+          "INC-08",
+          "INC-09"
+        ],
+        "missed": [
+          "INC-10"
+        ]
+      },
+      "tuning_s": 3.32,
+      "n_groups": 51
+    },
+    {
+      "method": "Embeddings + seasonal MAD",
+      "note": "Seasonality variant",
+      "chosen_params": {
+        "name": "robust_mad",
+        "k": 5,
+        "min_count": 3,
+        "seasonal_period": 7,
+        "window": 6,
+        "min_history": 4
+      },
+      "validation": {
+        "n_alerts": 7,
+        "true_alerts": 5,
+        "false_alerts": 2,
+        "precision": 0.714,
+        "incident_recall": 1.0,
+        "f1": 0.833,
+        "false_alerts_per_day": 0.044,
+        "median_delay_days": 2.0,
+        "delays_days": {
+          "INC-03": 2,
+          "INC-04": 1,
+          "INC-05": 2,
+          "INC-06": 2
+        },
+        "detected": [
+          "INC-03",
+          "INC-04",
+          "INC-05",
+          "INC-06"
+        ],
+        "missed": []
+      },
+      "test": {
+        "n_alerts": 4,
+        "true_alerts": 3,
+        "false_alerts": 1,
+        "precision": 0.75,
+        "incident_recall": 0.75,
+        "f1": 0.75,
+        "false_alerts_per_day": 0.022,
+        "median_delay_days": 2.0,
+        "delays_days": {
+          "INC-07": 2,
+          "INC-08": 2,
+          "INC-09": 2
+        },
+        "detected": [
+          "INC-07",
+          "INC-08",
+          "INC-09"
+        ],
+        "missed": [
+          "INC-10"
+        ]
+      },
+      "tuning_s": 1.5,
+      "n_groups": 51
+    },
+    {
+      "method": "Embeddings (HDBSCAN discovery) + robust MAD",
+      "note": "Ablation: clustering method",
+      "chosen_params": {
+        "name": "robust_mad",
+        "k": 3,
+        "min_count": 8,
+        "persistence": 1,
+        "window": 14,
+        "min_history": 7
+      },
+      "validation": {
+        "n_alerts": 2,
+        "true_alerts": 2,
+        "false_alerts": 0,
+        "precision": 1.0,
+        "incident_recall": 0.5,
+        "f1": 0.667,
+        "false_alerts_per_day": 0.0,
+        "median_delay_days": 2.0,
+        "delays_days": {
+          "INC-03": 3,
+          "INC-04": 1
+        },
+        "detected": [
+          "INC-03",
+          "INC-04"
+        ],
+        "missed": [
+          "INC-05",
+          "INC-06"
+        ]
+      },
+      "test": {
+        "n_alerts": 4,
+        "true_alerts": 2,
+        "false_alerts": 2,
+        "precision": 0.5,
+        "incident_recall": 0.5,
+        "f1": 0.5,
+        "false_alerts_per_day": 0.044,
+        "median_delay_days": 3.0,
+        "delays_days": {
+          "INC-07": 4,
+          "INC-08": 2
+        },
+        "detected": [
+          "INC-07",
+          "INC-08"
+        ],
+        "missed": [
+          "INC-09",
+          "INC-10"
+        ]
+      },
+      "tuning_s": 3.19,
+      "n_groups": 48
+    }
+  ],
+  "error_analysis": {
+    "Embeddings + robust MAD": {
+      "false_alerts": [
+        {
+          "day": 121,
+          "date": "2026-05-06",
+          "group": "refund / return / days",
+          "observed": 10,
+          "baseline": 2.0,
+          "examples": [
+            "refund pending for 10 days after return pickup",
+            "return picked up but refund still processing",
+            "ugh please process my refund of 899 rupees thanks"
+          ]
+        }
+      ],
+      "missed_incidents": [
+        "INC-10"
+      ],
+      "true_alerts": [
+        {
+          "incident": "INC-07",
+          "date": "2026-04-29",
+          "group": "cart / items / cart items",
+          "observed": 6
+        },
+        {
+          "incident": "INC-08",
+          "date": "2026-05-09",
+          "group": "refund / return / days",
+          "observed": 15
+        },
+        {
+          "incident": "INC-09",
+          "date": "2026-05-18",
+          "group": "tracking / order / track",
+          "observed": 6
+        }
+      ]
+    },
+    "Keyword + fixed threshold": {
+      "false_alerts": [],
+      "missed_incidents": [
+        "INC-07",
+        "INC-09",
+        "INC-10"
+      ],
+      "true_alerts": [
+        {
+          "incident": "INC-08",
+          "date": "2026-05-09",
+          "group": "refund",
+          "observed": 22
+        }
+      ]
+    }
+  }
+}

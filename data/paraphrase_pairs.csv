@@ -1,0 +1,41 @@
+text_a,text_b,label,note
+payment successful but order not placed,money was debited and checkout failed,1,paraphrase
+the app crashes when I open it,application closes immediately on launch,1,paraphrase
+I did not receive the OTP,verification code never arrived on my phone,1,paraphrase
+my parcel is late by a week,delivery delayed by seven days,1,paraphrase
+refund not credited after return,I returned the item but did not get my money back,1,paraphrase
+coupon code is not working,promo code shows invalid at checkout,1,paraphrase
+charged twice for one order,amount deducted two times for the same purchase,1,paraphrase
+items vanish from my cart,cart becomes empty after reopening the app,1,paraphrase
+cannot track my order,order tracking page shows an error,1,paraphrase
+received the wrong product,the package contained a different item than I ordered,1,paraphrase
+app is very slow,pages take a long time to load,1,paraphrase
+search gives irrelevant results,searching shows unrelated products,1,paraphrase
+customer support never responds,no reply from customer care for days,1,paraphrase
+too many push notifications,the app spams me with alerts all day,1,paraphrase
+the shoes are of poor quality,cheap material and bad stitching on the footwear,1,paraphrase
+please add dark mode,I want a night theme in the app,1,paraphrase
+can't log in to my account,login fails every time I try,1,paraphrase
+unable to change my address,the app won't let me update my delivery address,1,paraphrase
+great app and fast delivery,love this app and the quick shipping,1,paraphrase
+the screen freezes while scrolling,app hangs for a few seconds when I scroll,1,paraphrase
+payment successful but order not placed,payment failed and no money was taken,0,hard negative: same area different failure
+the app crashes when I open it,the app is slow when I open it,0,hard negative
+I did not receive the OTP,I did not receive my order,0,hard negative: shared words
+refund not credited after return,return pickup was rescheduled,0,hard negative
+charged twice for one order,charged once but order missing,0,hard negative
+my parcel is late by a week,my parcel arrived a week early,0,hard negative: negation of meaning
+coupon code is not working,coupon code worked perfectly,0,hard negative: polarity
+can't log in to my account,can't delete my account,0,hard negative
+items vanish from my cart,items in my wishlist are out of stock,0,hard negative
+cannot track my order,cannot cancel my order,0,hard negative
+received the wrong product,received the product damaged,0,hard negative
+search gives irrelevant results,search is fast and accurate,0,hard negative: polarity
+app is very slow,delivery is very slow,0,hard negative: shared words
+great app and fast delivery,terrible app and slow delivery,0,hard negative: polarity
+too many push notifications,I am not getting any notifications,0,hard negative
+please add dark mode,my order is delayed,0,unrelated
+the shoes are of poor quality,the login page shows an error,0,unrelated
+customer support never responds,coupon code is not working,0,unrelated
+unable to change my address,the app crashes on launch,0,unrelated
+the screen freezes while scrolling,refund not credited after return,0,unrelated
